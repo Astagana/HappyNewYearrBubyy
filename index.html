@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Untuk Aulia, dari Iyas</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Gloock&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<nav><button id="bag" aria-expanded="false">Kupon (<span id="count">0</span>)</button><button id="music" aria-pressed="false">♪ Putar lagu</button></nav>
+<aside id="panel" hidden><ul id="mine"></ul></aside>
+<audio id="song" src="lagu.mp3" loop preload="auto"></audio>
+<main>
+<div id="stage"><div id="book">
+<section class="page cover"><div class="in"><div class="frame"><p>Buku kecil punya kita</p><h1 class="gold">Selamat<br>Tahun Baru,<br><span>Aulia</span></h1><p id="countdown"></p><p><small>geser pelan-pelan ya, sayang</small></p></div></div></section>
+<section class="page "><div class="in"><h2>Hai, kamu</h2><p>Iya, kamu. Yang lagi baca sambil (mungkin) senyum-senyum.</p><p>Aku bikin buku ini karena ada banyak hal yang susah aku omongin langsung. Suka keburu malu, atau malah jadi bercanda.</p><p>Jadi bacanya jangan buru-buru. Satu halaman, satu rasa.</p></div><i class=no>1</i></section>
+<section class="page "><div class="in"><h2>11 November 2026</h2><p>Sejak hari itu kita sudah jalan selama</p><div id="timer"></div><p>Aku bakal inget terus tanggalnya. Gara-gara tanggal itu aku susah tidur, salting setengah mati, hehe.</p></div><i class=no>2</i></section>
+<section class="page "><div class="in"><h2>Kenapa bikin ginian?</h2><p>Bukan karena gabut, serius.</p><p>Aku cuma pengen kamu tahu kalau yang aku rasain ke kamu itu beneran. Bukan iseng, bukan sementara.</p><p>Kalau suatu hari kamu ragu, buka lagi halaman ini.</p></div><i class=no>3</i></section>
+<section class="page "><div class="in"><button class="pol" data-cap="Yang ini favoritku"><span class="ph"><em>foto1.jpg</em><img src="foto1.jpg" alt="Yang ini favoritku" onerror="this.remove()"></span><span class="cap">Yang ini favoritku</span></button></div><i class=no>4</i></section>
+<section class="page "><div class="in"><h2>Dulu susah diajak ketemu</h2><p>Inget nggak? Dulu kamu kayak nggak gitu suka ketemuan.</p><p>Sekarang kita jadi sering ketemu. Kamu mungkin ngerasa biasa aja, tapi buat aku itu besar banget.</p><p>Makasih ya, udah mau nyempetin.</p></div><i class=no>5</i></section>
+<section class="page "><div class="in"><button class="pol" data-cap="Ketemu kamu, capekku ilang"><span class="ph"><em>foto2.jpg</em><img src="foto2.jpg" alt="Ketemu kamu, capekku ilang" onerror="this.remove()"></span><span class="cap">Ketemu kamu, capekku ilang</span></button></div><i class=no>6</i></section>
+<section class="page "><div class="in"><h2>Peluk</h2><p>Dulu mau meluk kamu tuh susahnya minta ampun.</p><p>Sekarang udah gampang, dan jujur aku seneng banget.</p><p>Di situ aku ngerasa tenang. Kayak semua yang berisik di kepala tiba-tiba diem.</p></div><i class=no>7</i></section>
+<section class="page "><div class="in"><button class="pol" data-cap="Diem bentar, aku lagi nyaman"><span class="ph"><em>foto3.jpg</em><img src="foto3.jpg" alt="Pulangnya Hujan-Hujanan" onerror="this.remove()"></span><span class="cap">Pulangnya Hujan-Hujanan</span></button></div><i class=no>8</i></section>
+<section class="page "><div class="in"><h2>Kamu jaga hati aku</h2><p>Dulu kamu ramah banget ke lawan jenis. Sekarang udah beda.</p><p>Aku tahu berubah itu nggak gampang. Aku lihat kok usahamu, dan aku ngehargain itu.</p><p>Aku juga bakal jaga hati kamu. Harus adil, dong.</p></div><i class=no>9</i></section>
+<section class="page "><div class="in"><div class="duo"><button class="pol" data-cap="Muka bahagia"><span class="ph"><em>foto5.jpg</em><img src="foto5.jpg" alt="Muka bahagia" onerror="this.remove()"></span><span class="cap">Muka bahagia</span></button><button class="pol" data-cap="Muka jahil"><span class="ph"><em>foto6.jpg</em><img src="foto6.jpg" alt="Muka jahil" onerror="this.remove()"></span><span class="cap">Muka jahil</span></button></div></div><i class=no>10</i></section>
+<section class="page "><div class="in"><h2>Makasih udah bertahan</h2><p>Ngadepin aku tuh nggak selalu enak, aku sadar.</p><p>Kadang aku keras kepala, kadang gengsian, kadang milih hal yang salah. Tapi kamu nggak capek-capek juga.</p><p>Egoku kamu peluk, bukan kamu lawan.</p></div><i class=no>11</i></section>
+<section class="page "><div class="in"><h2>Waktu aku jatuh</h2><p>Pas aku lagi di bawah banget, kamu peluk aku.</p><p>Nggak perlu kalimat yang pinter. Kamu ada aja, itu udah cukup.</p><p>Nanti kalau giliran kamu yang capek, sini. Gantian aku.</p></div><i class=no>12</i></section>
+<section class="page "><div class="in"><button class="pol" data-cap="Orang yang selalu ada"><span class="ph"><em>foto4.jpg</em><img src="foto4.jpg" alt="Orang yang selalu ada" onerror="this.remove()"></span><span class="cap">Orang yang selalu ada</span></button></div><i class=no>13</i></section>
+<section class="page "><div class="in"><h2>Janji aku</h2><p>Aku bakal usaha nggak bikin kamu sedih.</p><p>Aku nggak mau kamu ngerasa sendirian padahal punya aku.</p><p>Dan aku nggak mau kamu ngerasa diduain. Sedikit pun.</p><p>Kalau aku mulai melenceng, tegur aku ya. Aku pengen kamu yang nuntun.</p></div><i class=no>14</i></section>
+<section class="page "><div class="in"><h2>Harapanku</h2><ol><li>Kita nggak gampang nyerah.</li><li>Saling support, bukan saling nyalahin.</li><li>Aku jadi pasangan terbaik buat kamu.</li><li>Kamu bangga punya aku.</li><li>Kamu seneng terus, walau aku jahil.</li><li>Kamu nggak bosen sama sifatku.</li><li>Kita saling melengkapi.</li></ol></div><i class=no>15</i></section>
+<section class="page "><div class="in"><div class="duo"><button class="pol" data-cap="Kita, apa adanya"><span class="ph"><em>foto7.jpg</em><img src="foto7.jpg" alt="Kita, apa adanya" onerror="this.remove()"></span><span class="cap">Foto pertama kita</span></button><button class="pol" data-cap="Semoga nambah terus"><span class="ph"><em>foto8.jpg</em><img src="foto8.jpg" alt="Eh kok nyendernya jadi kebalik 🫣, dan semoga nambah terus" onerror="this.remove()"></span><span class="cap">Eh kok nyendernya jadi kebalik 🫣, dan semoga nambah terus</span></button></div></div><i class=no>16</i></section>
+<section class="page "><div class="in"><h2>Kalau nanti ada masalah</h2><p>Pasti ada. Aku nggak mau pura-pura jalan kita bakal mulus terus.</p><p>Aku nggak bisa baca masa depan, kamu juga. Tapi kita bisa bikin bareng-bareng.</p><p>Kalau lagi berantem, inget ya: lawan kita itu masalahnya, bukan satu sama lain.</p></div><i class=no>17</i></section>
+<section class="page "><div class="in"><h2>Maaf juga</h2><p>Maaf kalau aku pernah bikin kamu kesel, bingung, atau capek.</p><p>Aku udah dewasa, tapi kadang masih belum bisa mikir jernih. Aku masih belajar.</p><p>Jangan pergi dulu ya. Ajarin aku.</p></div><i class=no>18</i></section>
+<section class="page "><div class="in"><h2>Buka kalau kamu lagi...</h2><div class="when"><button data-m="Sini cerita. Kalau belum mau cerita juga nggak apa-apa, chat aku satu titik aja.">Sedih</button><button data-m="Aku juga kangen. Telepon aku sekarang, jangan gengsi.">Kangen</button><button data-m="Udah, rebahan dulu. Kamu hebat hari ini. Makan jangan lupa.">Capek</button><button data-m="Oke, aku dengerin. Marah boleh, tapi jangan tinggalin aku ya.">Kesel sama aku</button></div><p id="msg" aria-live="polite"></p></div><i class=no>19</i></section>
+<section class="page "><div class="in"><h2>Pesan buat hari ini</h2><p id="daily"></p><p><small>Besok isinya ganti lagi. Mampir ya.</small></p></div><i class=no>20</i></section>
+<section class="page "><div class="in"><h2>Ambil kupon</h2><p>Ambil aja, nanti kesimpen di tulisan Kupon di atas. Tagih kapan pun.</p><div id="coupons"></div></div><i class=no>21</i></section>
+<section class="page "><div class="in"><h2>Udah di ujung</h2><p>Bukunya habis, tapi kita belum.</p><p>Selamat tahun baru, sayang. Semoga 2027 isinya lebih banyak kita.</p><button class="btn" id="close">Tutup bukunya</button></div><i class=no>22</i></section>
+</div>
+<div class="turn"><button id="prev">‹ Balik</button><span id="num"></span><button id="next">Lanjut ›</button></div></div>
+<div class="mail" id="mail" hidden><h2>Tersisa satu surat</h2><button id="envelope" aria-label="Buka amplop">
+    <span class="sheet"></span><span class="pocket"></span><span class="flap"></span><span class="seal">A</span>
+  </button><p id="tap">Ketuk amplopnya.</p><article id="letter" hidden tabindex="-1">
+    <p>Happyy new yearrr, jadii textnyaa, websiteenyaa, aku siapinn darii lamaa, akuu bikinn bukann karenaaa akuu gabutt, akuu bikinn karnaa akuu punyaa harapann, harapann akuu kitaa bisaa terus bersamaaa,</p>
+    <p>tanggal kita pacaran 11/11/2026, akuu bakall ingett ituu teruss, ituu tanggall yangg bikinn akuu susahh tidurr, bikinn akuu saltingg setengahh matii hehehehehehe,</p>
+    <p>akuu berharappp kitaa berduaa bisaa samaa samaa ngehadapinn masalahh yangg akann datangg di masaa depann, yangg akuu yakinn, di depann sanaa pastii akann banyakk cobaan untukk kitaa berduaa, tapii aku yakinn kitaa bakall bisaa ngelewatinnyaa, akuu berharapp, kitaa ga akann nyerahh samaa masalahh kitaa di masaa depann,</p>
+    <p>akuu gabisaa bacaa masaa depann, kamuu jugaa, tapii kitaa bisaa bikinn masaa depann, akuu harapp akuu bakall jadii pasangann yangg benerr benerr bisaa bikinn kamuu banggaa, bikinn kamuu selaluu senangg, yangg jahill dan lainnyaa,</p>
+    <p>tapii akuu kadangg akuu mikirr, kaloo akuu salahh gaa yaa berbuatt ginii, yaa akuu tauu aku udah dewasaa, tapii kadangg akuu gabisaa mikirr dengann jernihh, akuu kadangg milihh pilihann yangg salahh, akuu pengenn adanyaa kamuu, jadi pembimbingg akuu,</p>
+    <p>akuu berharapp kamuu gaa pernahh bosenn, capee, atauu bencii samaa semuaa sifatt akuu, akuu harapp kita di masaa depann bisaa jadii pasangann yangg salingg melengkapii 💞💞</p>
+    <p class="sign">-Iyas, Desember, 25, 2026</p>
+  <button class="btn" onclick="location.reload()">Baca bukunya lagi</button></article></div>
+</main>
+<div id="zoom" hidden></div>
+<script src="script.js"></script>
+</body></html>

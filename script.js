@@ -1,0 +1,108 @@
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* kembang api */
+const c=$('#sky'),x=c.getContext('2d');let W,H,parts=[];
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener('resize',size);
+const stars=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*6]);
+function boom(px=Math.random()*W,py=H*(.1+Math.random()*.35)){
+  if(calm)return;
+  const col=['#efc066','#f2aaa5','#f7eed9','#9fd3ff'][Math.random()*4|0];
+  for(let i=0;i<70;i++){const a=i/70*6.283,v=1+Math.random()*3;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col})}
+}
+(function draw(t){
+  x.clearRect(0,0,W,H);x.fillStyle='#f7eed9';
+  stars.forEach(([a,b,p])=>{x.globalAlpha=.25+.35*Math.abs(Math.sin((t||0)/900+p));x.fillRect(a*W,b*H,2,2)});
+  parts=parts.filter(p=>p.l>0);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.vx*=.985;p.l-=.013;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill()});
+  x.globalAlpha=1;requestAnimationFrame(draw);
+})();
+setTimeout(boom,500);setInterval(()=>{if(cur===0)boom()},1800);
+
+/* hitung mundur & lama pacaran */
+const jadian=new Date(2026,10,11),tahunBaru=new Date(2027,0,1);
+const split=ms=>[ms/864e5,ms/36e5%24,ms/6e4%60,ms/1e3%60].map(Math.floor);
+let rayakan=false;
+function tick(){
+  const now=new Date(),left=tahunBaru-now;
+  if(left>0){const[d,h,m,s]=split(left);$('#countdown').textContent=`${d} hari ${h} jam ${m} menit ${s} detik lagi menuju 2027`}
+  else{$('#countdown').textContent='2027 sudah datang, dan aku masih pilih kamu.';if(!rayakan){rayakan=true;for(let i=0;i<6;i++)setTimeout(boom,i*300)}}
+  $('#timer').innerHTML=split(Math.max(now-jadian,0)).map((v,i)=>`<span><b>${v}</b>${['hari','jam','menit','detik'][i]}</span>`).join('');
+}
+tick();setInterval(tick,1000);
+
+
+/* buku */
+const pages=$$('.page'),book=$('#book');let cur=0,busy=false;
+function show(){
+  pages.forEach((p,i)=>{p.classList.toggle('turned',i<cur);p.style.zIndex=pages.length-i;p.inert=i!==cur});
+  $('#num').textContent=`${cur+1} / ${pages.length}`;
+  $('#prev').disabled=!cur;$('#next').disabled=cur===pages.length-1;
+}
+const go=d=>{if(busy)return;cur=Math.min(pages.length-1,Math.max(0,cur+d));show()};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let sx=null,sy=0;
+book.onpointerdown=e=>{sx=e.clientX;sy=e.clientY};
+book.onpointerup=e=>{
+  if(sx===null||e.target.closest('button'))return;
+  const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);
+  else if(Math.hypot(dx,dy)<10){const r=book.getBoundingClientRect();go(e.clientX<r.left+r.width*.25?-1:1)}
+};
+show();
+$('#close').onclick=()=>{
+  busy=true;cur=0;show();book.inert=true;$('.turn').hidden=true;
+  setTimeout(()=>$('#stage').classList.add('gone'),1500);
+  setTimeout(()=>{$('#stage').hidden=true;$('#mail').hidden=false},2700);
+};
+
+/* kupon */
+const list=[['Peluk sepuasnya','Terutama waktu kamu capek.'],['Ketemuan dadakan','Bilang kangen, aku usahakan datang.'],['Didengerin sampai selesai','Cerita apa saja, tanpa dipotong.'],['Jajan favorit kamu','Aku yang traktir.'],['Damai tanpa gengsi','Aku yang mulai ngobrol duluan.']];
+let taken=[];try{taken=JSON.parse(localStorage.getItem('kupon'))||[]}catch{}
+taken=[...new Set(taken)].filter(i=>list[i]);
+function bag(){
+  $('#count').textContent=taken.length;
+  $('#mine').innerHTML=taken.length?taken.map(i=>`<li><b>${list[i][0]}</b><br>${list[i][1]}</li>`).join(''):'<li>Belum ada kupon. Ambil di dalam buku.</li>';
+}
+list.forEach(([t],i)=>{
+  const b=document.createElement('button');
+  const done=()=>{b.textContent=`✓ ${t}`;b.disabled=true};
+  b.textContent=`Ambil: ${t}`;if(taken.includes(i))done();
+  b.onclick=()=>{taken.push(i);done();bag();boom(W/2,H*.3);try{localStorage.setItem('kupon',JSON.stringify(taken))}catch{}};
+  $('#coupons').append(b);
+});
+bag();
+$('#bag').onclick=()=>{const p=$('#panel');p.hidden=!p.hidden;$('#bag').setAttribute('aria-expanded',!p.hidden)};
+/* amplop */
+const env=$('#envelope');
+env.onclick=()=>{
+  env.onclick=null;env.classList.add('open');$('#tap').hidden=true;
+  setTimeout(()=>env.classList.add('gone'),2100);
+  setTimeout(()=>{env.hidden=true;const l=$('#letter');l.hidden=false;l.focus({preventScroll:true});l.scrollIntoView();for(let i=0;i<4;i++)setTimeout(boom,i*350)},3100);
+};
+
+
+/* lagu pilihan sendiri: taruh file lagu.mp3 di folder yang sama */
+const song=$('#song'),m=$('#music');
+const label=()=>{m.textContent=song.paused?'♪ Putar lagu':'♪ Jeda lagu';m.setAttribute('aria-pressed',!song.paused)};
+song.onplay=song.onpause=label;
+const play=()=>song.play().catch(()=>{if(song.error)m.textContent='lagu.mp3 belum ada'});
+m.onclick=()=>song.paused?play():song.pause();
+/* otomatis main begitu buku disentuh, digeser, atau dibuka lewat keyboard */
+const gestures=['pointerup','touchend','click','keydown'];
+function auto(e){
+  if(e.target.closest&&e.target.closest('#music'))return stop();
+  song.play().then(stop).catch(()=>{if(song.error)m.textContent='lagu.mp3 belum ada'});
+}
+function stop(){gestures.forEach(g=>removeEventListener(g,auto,true))}
+gestures.forEach(g=>addEventListener(g,auto,true));
+
+/* foto diperbesar, pesan, percikan */
+const zoom=$('#zoom');
+$$('.pol').forEach(p=>p.onclick=()=>{zoom.innerHTML=p.outerHTML;zoom.hidden=false});
+zoom.onclick=()=>zoom.hidden=true;
+$$('.when button').forEach(b=>b.onclick=()=>{$('#msg').textContent=b.dataset.m;boom(W/2,H*.25)});
+const harian=['Aku sayang kamu. Udah, itu aja dulu.','Jangan lupa makan ya, cantik.','Kalau hari ini berat, inget ada aku.','Senyum dong. Nah, gitu.','Makasih udah jadi kamu.','Hari ini aku masih pilih kamu.','Kangen. Kamu nggak usah sok sibuk.'];
+$('#daily').textContent=harian[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%harian.length];
+['next','prev'].forEach(id=>$('#'+id).addEventListener('click',()=>boom(Math.random()*W,H*.2)));
